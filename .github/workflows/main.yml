@@ -9,9 +9,6 @@ jobs:
   build:
     name: Build for Windows
     runs-on: windows-latest
-    defaults:
-      run:
-        working-directory: default
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,4 +17,5 @@ jobs:
       - name: Build Mod
         uses: geode-sdk/build-geode-mod@main
         with:
-          platform: win
+          path: default
+          target: win
