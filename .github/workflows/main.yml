@@ -14,8 +14,10 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Clean extra templates
-        run: Remove-Item -Recurse -Force minimal, custom-logo -ErrorAction SilentlyContinue
+      - name: Prepare root directory
+        run: |
+          Copy-Item -Path "default\*" -Destination "." -Recurse -Force
+          Remove-Item -Recurse -Force default, minimal, custom-logo -ErrorAction SilentlyContinue
 
       - name: Build Mod
         uses: geode-sdk/build-geode-mod@main
