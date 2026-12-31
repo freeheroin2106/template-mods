@@ -14,8 +14,10 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Clean extra templates
+        run: Remove-Item -Recurse -Force minimal, custom-logo -ErrorAction SilentlyContinue
+
       - name: Build Mod
         uses: geode-sdk/build-geode-mod@main
         with:
-          path: default
           target: win
