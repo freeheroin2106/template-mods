@@ -6,15 +6,17 @@
 
 using namespace geode::prelude;
 
+// Перехватываем основной прыжок от орбов (замена inline-функции addToTouchedRings)
 class $modify(DummyOrbsPlayer, PlayerObject) {
-    void addToTouchedRings(RingObject* object) {
+    void ringJump(RingObject* ring, bool p1) {
         if (Mod::get()->getSettingValue<bool>("enable-dummy-orbs")) {
             return;
         }
-        PlayerObject::addToTouchedRings(object);
+        PlayerObject::ringJump(ring, p1);
     }
 };
 
+// Перехватываем обычные орбы и триггер-орбы
 class $modify(DummyRingObject, RingObject) {
     void activatedByPlayer(PlayerObject* player) {
         if (Mod::get()->getSettingValue<bool>("enable-dummy-orbs")) {
@@ -24,6 +26,7 @@ class $modify(DummyRingObject, RingObject) {
     }
 };
 
+// Перехватываем дэш-орбы (зеленые и розовые со стрелками)
 class $modify(DummyDashRingObject, DashRingObject) {
     void activatedByPlayer(PlayerObject* player) {
         if (Mod::get()->getSettingValue<bool>("enable-dummy-orbs")) {
@@ -33,6 +36,7 @@ class $modify(DummyDashRingObject, DashRingObject) {
     }
 };
 
+// Менюшка с галочкой в паузе
 class $modify(DummyOrbsPauseLayer, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();
