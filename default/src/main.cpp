@@ -42,23 +42,22 @@ class $modify(DummyOrbsPauseLayer, PauseLayer) {
         auto toggle = CCMenuItemToggler::createWithStandardSprites(
             this,
             menu_selector(DummyOrbsPauseLayer::onToggleDummyOrbs),
-            0.75f
+            0.7f
         );
 
         bool isEnabled = Mod::get()->getSettingValue<bool>("enable-dummy-orbs");
         toggle->toggle(isEnabled);
 
-        auto label = CCLabelBMFont::create("NO ORBS", "bigFont.fnt");
-        label->setScale(0.32f);
+        auto label = CCLabelBMFont::create("PLACEBO ORBS", "bigFont.fnt");
+        label->setScale(0.25f);
 
         auto container = CCMenu::create();
-        container->setContentSize({ 60.f, 50.f });
-        // Правый нижний угол экрана, чуть выше часов
-        container->setPosition({ winSize.width - 35.f, 45.f });
+        container->setContentSize({ 80.f, 45.f });
+        container->setPosition({ winSize.width - 85.f, 30.f });
         container->setTouchPriority(-500);
 
-        toggle->setPosition({ 30.f, 15.f });
-        label->setPosition({ 30.f, 38.f });
+        toggle->setPosition({ 40.f, 14.f });
+        label->setPosition({ 40.f, 35.f });
 
         container->addChild(toggle);
         container->addChild(label);
